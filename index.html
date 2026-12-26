@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080c13">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Ghost Cam"><meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <style>
 /* Ghost Capital design language: tokens copied from its globals.css. Dark by default, light through data-look. */
 :root{color-scheme:dark;--bg:#080c13;--line:#1d2838;--line2:#2a374b;--ink:#dae2ed;--soft:#8999b0;--acc:#7c9ccc;--btn:rgba(28,38,56,.7);--sel:rgba(124,156,204,.16);--glass:rgba(17,24,36,.62);--strong:rgba(14,20,31,.94);--gline:rgba(140,170,215,.13);--hi:rgba(255,255,255,.05);--pri:linear-gradient(180deg,#5d81b6,#3d5d8c);--down:#ea3943;--ease:cubic-bezier(.23,1,.32,1);
@@ -255,6 +257,7 @@ $('capm').onclick=()=>ask('Write one Instagram reel caption for this photo in na
 $('cape').onclick=()=>ask('Write one Instagram reel caption for this photo in casual British English, under 18 words, not cheesy, no em dashes, then a new line with 5 relevant hashtags. Only the caption and hashtags.');
 $('copy').onclick=()=>navigator.clipboard.writeText($('ans').textContent).then(()=>toast('Copied.')).catch(()=>toast('Press and hold the text to copy it.'));
 if(window.claude?.use){claude.use('downloads').then(d=>cap.dl=d).catch(()=>{});claude.use('sample').then(async a=>{if(a&&(await a.limits()).images){cap.ai=a;$('ai').hidden=false}}).catch(()=>{})}
+if(!framed&&'serviceWorker'in navigator&&!window.claude)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(gl){setup();cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>{setup();paint()})}else $('note').textContent='This browser cannot draw the looks (WebGL is off).';
 const ro=new ResizeObserver(()=>fit());ro.observe($('vf'));ui();
 dbx('readonly',o=>o.getAll()).then(a=>{if(Array.isArray(a)&&a.length){roll=[...a.map(p=>({...p,url:URL.createObjectURL(p.blob)})),...roll];ghostUrl||=roll[roll.length-1].url;ui()}});
