@@ -1,39 +1,44 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Ghost Cam</title>
-<meta name="claude:search" content="A film-look camera that runs in the phone's browser. Shoot with live colour looks, copy the colours of any photo, line up shots with a see-through ghost of the last one, and follow a shot list for a reel. Pale grey compact-camera body with a red shutter. Also a photo filter app or retro camera.">
+<meta name="claude:search" content="A film-look camera that runs in the phone's browser. Shoot with live colour looks, copy the colours of any photo, line up shots with a see-through ghost of the last one, and follow a shot list for a reel. Near-black navy with steel blue controls, glass panels and a grey wolf logo, plus a light mode. Also a photo filter app or retro camera.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#d9dad6">
+<meta name="theme-color" content="#080c13">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-/* Plan: a compact camera's grey plastic body, neutral so colours can be judged; red shutter; petrol for what is on. One palette, both themes. */
-:root{color-scheme:light;--body:#d9dad6;--key:#c6c8c3;--lite:#eeefec;--ink:#17191a;--soft:#4a4f50;--on:#0d5561;--red:#e03a22}
+/* Ghost Capital design language: tokens copied from its globals.css. Dark by default, light through data-look. */
+:root{color-scheme:dark;--bg:#080c13;--line:#1d2838;--line2:#2a374b;--ink:#dae2ed;--soft:#8999b0;--acc:#7c9ccc;--btn:rgba(28,38,56,.7);--sel:rgba(124,156,204,.16);--glass:rgba(17,24,36,.62);--strong:rgba(14,20,31,.94);--gline:rgba(140,170,215,.13);--hi:rgba(255,255,255,.05);--pri:linear-gradient(180deg,#5d81b6,#3d5d8c);--down:#ea3943;--ease:cubic-bezier(.23,1,.32,1);
+--page:radial-gradient(1100px 620px at 8% -12%,rgba(124,156,204,.24),transparent 62%),radial-gradient(900px 640px at 105% 112%,rgba(92,122,182,.16),transparent 60%),#080c13}
+:root[data-look=light]{color-scheme:light;--bg:#e7ecf3;--line:#dfe4eb;--line2:#c9d1dc;--ink:#18202b;--soft:#526072;--acc:#3f6aa6;--btn:rgba(255,255,255,.75);--sel:rgba(63,106,166,.12);--glass:rgba(255,255,255,.68);--strong:rgba(255,255,255,.96);--gline:rgba(30,55,90,.11);--hi:rgba(255,255,255,.9);--pri:linear-gradient(180deg,#5582c2,#3a6299);--down:#d1293a;
+--page:radial-gradient(1100px 620px at 8% -12%,rgba(63,106,166,.16),transparent 62%),radial-gradient(900px 640px at 105% 112%,rgba(63,106,166,.1),transparent 60%),#e7ecf3}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overscroll-behavior:none}
-body{background:var(--body);color:var(--ink);font:500 16px/1.4 Barlow,"Avenir Next","Segoe UI",sans-serif;overflow:hidden}
+body{background:var(--page);color:var(--ink);font:400 15px/1.45 Inter,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}.num{font-family:"JetBrains Mono","SF Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 button,select,input{font:inherit;color:inherit}
-button{border:0;background:var(--key);border-radius:10px;min-height:44px;padding:0 14px;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
-button:active{transform:scale(.96)}button[aria-pressed=true]{background:var(--on);color:#fff}
-button:disabled{opacity:.45}:focus-visible{outline:3px solid var(--on);outline-offset:2px}
-[hidden]{display:none!important}h2{font-size:24px;line-height:1.1;margin:0}p{margin:0}
-input[type=range]{accent-color:var(--on);width:100%;height:32px;margin:0}
+button{border:1px solid var(--line2);background:var(--btn);border-radius:10px;transition:transform 160ms var(--ease),background-color 150ms ease,border-color 150ms ease;min-height:44px;padding:0 14px;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+button:active{transform:scale(.97)}button[aria-pressed=true]{background:var(--sel);border-color:var(--acc)}
+button:disabled{opacity:.45}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}h2{font-weight:600;font-size:21px;line-height:1.1;margin:0}p{margin:0}
+input[type=range]{accent-color:var(--acc);width:100%;height:32px;margin:0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
 </head><body>
 <style>
 #app{height:100dvh;max-width:620px;margin:auto;display:flex;flex-direction:column;gap:8px;padding:max(8px,env(safe-area-inset-top,0px)) 12px max(10px,env(safe-area-inset-bottom,0px))}
-#top{display:flex;gap:6px}#top button{flex:1;padding:0 4px;font-size:15px}
-#vf{flex:1;min-height:0;background:#0b0c0c;border-radius:16px;position:relative;display:grid;place-items:center;overflow:hidden;touch-action:none}
+header{display:flex;align-items:center;gap:9px}#logo{display:flex}h1{font-size:19px;font-weight:600;margin:0;flex:1}h1 span{color:var(--acc)}#theme{padding:0;width:44px;display:grid;place-items:center;border-color:transparent;background:none;color:var(--soft)}
+#top{display:flex;gap:6px}#top button{flex:1;padding:0 4px;font-size:14px;border-radius:999px}#ratio,#zoom{font-family:"JetBrains Mono","SF Mono",ui-monospace,monospace}
+#vf{flex:1;min-height:0;background:#05080d;border:1px solid var(--gline);border-radius:16px;box-shadow:inset 0 1px 0 var(--hi),0 12px 32px -18px rgba(0,0,0,.75);position:relative;display:grid;place-items:center;overflow:hidden;touch-action:none}
 #stage{position:relative}#gl,#over{display:block;width:100%;height:100%}#over{position:absolute;inset:0;pointer-events:none}
 #ghost{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-#count{position:absolute;inset:0;display:grid;place-items:center;font-size:140px;font-weight:700;color:#fff;text-shadow:0 2px 18px #000a;pointer-events:none}
-#hint{position:absolute;left:10px;right:10px;top:10px;background:#0b0c0cd0;color:#fff;border-radius:10px;padding:8px 12px;font-size:15px;pointer-events:none}
-#start{position:absolute;bottom:52px;background:var(--red);color:#fff;font-weight:700;padding:0 22px;min-height:50px}
+#count{position:absolute;inset:0;display:grid;place-items:center;font:500 130px "JetBrains Mono","SF Mono",ui-monospace,monospace;color:#fff;text-shadow:0 2px 18px #000a;pointer-events:none}
+#hint{position:absolute;left:10px;right:10px;top:10px;background:rgba(14,20,31,.86);border:1px solid rgba(140,170,215,.2);color:#dae2ed;border-radius:12px;padding:8px 12px;font-size:14px;pointer-events:none}
+#start{position:absolute;bottom:52px;background:var(--pri);border-color:rgba(168,192,228,.45);color:#fff;font-weight:600;padding:0 22px;min-height:50px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 16px -8px rgba(92,129,182,.7)}
 #note{position:absolute;bottom:112px;left:14px;right:14px;text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 5px #000;pointer-events:none}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 </style>
 <main id="app">
+<header><span id="logo"><svg width="30" height="30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><polygon points="14,3 10,22 20,16" fill="#3b4656"/><polygon points="50,3 54,22 44,16" fill="#323c4a"/><polygon points="14,3 20,16 26,18" fill="#7f8ea3"/><polygon points="50,3 44,16 38,18" fill="#6f7e93"/><polygon points="16,9 19,15 23,16" fill="#1c232d"/><polygon points="48,9 45,15 41,16" fill="#1c232d"/><polygon points="20,16 26,18 32,20 32,31 22,27" fill="#5d6b7e"/><polygon points="44,16 38,18 32,20 32,31 42,27" fill="#525f71"/><polygon points="10,22 20,16 22,27" fill="#4a5668"/><polygon points="54,22 44,16 42,27" fill="#414c5c"/><polygon points="10,22 22,27 6,33" fill="#b9c4d2"/><polygon points="54,22 42,27 58,33" fill="#a3afbf"/><polygon points="6,33 22,27 18,44" fill="#96a4b6"/><polygon points="58,33 42,27 46,44" fill="#828fa1"/><polygon points="22,27 32,31 32,44 26,43" fill="#e3e9f0"/><polygon points="42,27 32,31 32,44 38,43" fill="#ccd5e0"/><polygon points="18,44 22,27 26,43" fill="#5d6b7e"/><polygon points="46,44 42,27 38,43" fill="#525f71"/><polygon points="18,44 26,43 32,60" fill="#3b4656"/><polygon points="46,44 38,43 32,60" fill="#323c4a"/><polygon points="26,43 32,44 32,60" fill="#b9c4d2"/><polygon points="38,43 32,44 32,60" fill="#a3afbf"/><polygon points="20,25 27,26 23,28" fill="#5aa9ff"/><polygon points="44,25 37,26 41,28" fill="#5aa9ff"/><polygon points="28,43 36,43 32,48" fill="#1c232d"/></svg></span><h1>Ghost<span>Cam</span></h1><button id="theme" aria-label="Switch between light and dark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button></header>
 <div id="top">
 <button id="flip">Flip</button><button id="timer">Timer</button><button id="grid" aria-pressed="false">Grid</button><button id="ratio">9:16</button><button id="zoom">1x</button><button id="gbtn" aria-pressed="false">Ghost</button>
 </div>
@@ -41,13 +46,13 @@ input[type=range]{accent-color:var(--on);width:100%;height:32px;margin:0}
 <div id="hint" hidden></div><div id="note">Sample scene. Swipe to try the looks, hold to see the original.</div><button id="start">Start camera</button><div id="count" hidden></div><div id="flash"></div></div>
 <style>
 #looks{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:none}#looks::-webkit-scrollbar{display:none}
-#looks button{flex:none}
-#str{display:flex;align-items:center;gap:10px;font-size:15px}#str button,#str label{flex:none}
+#looks button{flex:none;border-radius:999px;font-size:14px;color:var(--soft)}#looks button[aria-pressed=true]{color:var(--ink)}
+#str{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}#str button,#str label{flex:none}
 #bot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
 #bot>div{display:flex;gap:8px;align-items:center}#bot>div:last-child{justify-content:flex-end}
-#shut{width:78px;height:78px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px var(--body),0 0 0 8px var(--ink);padding:0;margin:8px;color:#fff;font-weight:700}
-#rollb{width:54px;height:54px;padding:0;background:var(--key) center/cover;font-size:14px}
-#bot button{font-size:15px}
+#shut{width:78px;height:78px;border-radius:50%;background:var(--pri);border-color:rgba(168,192,228,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 5px var(--bg),0 0 0 7px var(--acc);padding:0;margin:8px;color:#fff;font-weight:600}
+#rollb{width:54px;height:54px;padding:0;background:var(--btn) center/cover;font-size:14px}
+#bot button{font-size:14px}
 </style>
 <div id="looks" role="group" aria-label="Looks"></div>
 <div id="str"><label for="k">Strength</label><input id="k" type="range" min="0" max="100" value="85"><button id="fx">Effects</button></div>
@@ -55,19 +60,19 @@ input[type=range]{accent-color:var(--on);width:100%;height:32px;margin:0}
 <input id="file" type="file" accept="image/*" hidden><input id="ref" type="file" accept="image/*" hidden>
 </main>
 <style>
-dialog{border:0;padding:18px 16px max(18px,env(safe-area-inset-bottom,0px));background:var(--lite);color:var(--ink);width:100%;max-width:620px;max-height:88dvh;margin:auto auto 0;border-radius:20px 20px 0 0;overflow:auto;overscroll-behavior:contain}
-dialog::backdrop{background:#0009}
+dialog{border:1px solid var(--gline);border-bottom:0;box-shadow:inset 0 1px 0 var(--hi),0 -18px 40px -16px rgba(0,0,0,.6);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);padding:18px 16px max(18px,env(safe-area-inset-bottom,0px));background:var(--strong);color:var(--ink);width:100%;max-width:620px;max-height:88dvh;margin:auto auto 0;border-radius:20px 20px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(4,7,12,.55)}
 .head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
 .row{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:10px;min-height:46px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-ol{list-style:none;margin:0;padding:0}ol button{width:100%;text-align:start;margin-bottom:6px;padding:9px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;background:var(--body)}
-ol span{color:var(--soft);font-size:15px;grid-column:1/-1}ol button[aria-pressed=true] span{color:#fff}
+.chips button{border-radius:999px;font-size:14px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+ol{list-style:none;margin:0;padding:0}ol button{width:100%;text-align:start;margin-bottom:6px;padding:9px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;border-radius:12px}ol b{font-weight:600}ol i{font-style:normal;color:var(--acc);font-size:13px}
+ol span{color:var(--soft);font-size:14px;grid-column:1/-1}
 #cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}#cells button{padding:0;height:128px;overflow:hidden;border-radius:8px;position:relative}
 #cells img{width:100%;height:100%;object-fit:cover;display:block}#cells b{position:absolute;left:0;right:0;bottom:0;background:#000a;color:#fff;font-size:13px;font-weight:600;padding:2px 6px}
 #big{display:block;max-width:100%;max-height:46dvh;margin:0 auto;border-radius:8px}
-#ans{white-space:pre-wrap;background:var(--body);border-radius:10px;padding:12px;margin-top:8px}
-#toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:10px 16px;z-index:9;width:max-content;max-width:88vw}
-.main{background:var(--red);color:#fff;font-weight:700}
+#ans{white-space:pre-wrap;background:var(--btn);border:1px solid var(--line2);border-radius:12px;padding:12px;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--strong);border:1px solid var(--gline);color:var(--ink);border-radius:12px;padding:10px 16px;z-index:9;width:max-content;max-width:88vw}
+.chips .main{background:var(--pri);border-color:rgba(168,192,228,.45);color:#fff;font-weight:600}#del{color:var(--down)}
 </style>
 <dialog id="dfx" aria-label="Effects"><div class="head"><h2>Effects</h2><button data-x>Done</button></div><div id="fxs"></div><div class="row"><span>Date stamp</span><button id="date" aria-pressed="false">Off</button></div><div class="row"><label for="gop">Ghost strength</label><input id="gop" type="range" min="10" max="80" value="40"></div></dialog>
 <dialog id="ddir" aria-label="Reel director"><div class="head"><h2>Reel director</h2><button data-x>Shoot</button></div><p>Pick a reel. Each shot shows a framing guide, then moves on once you take it.</p><div class="chips" id="reels"></div><ol id="shots"></ol><div class="chips"><button id="dreset">Start again</button><button id="doff">Turn off</button></div></dialog>
@@ -129,6 +134,7 @@ const keep=()=>store.set('set',s);
 let zoom=1,face='environment',stream=null,mode='sample',still=null,raw=false,busy=false,roll=[],cur=null,ghostUrl=null,cs=null,cap={};
 const video=document.createElement('video');video.playsInline=true;video.muted=true;video.setAttribute('playsinline','');
 let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)};
+const theme=()=>{const d=document.documentElement,l=store.get('theme','dark')==='light';l?d.dataset.look='light':delete d.dataset.look;document.querySelector('meta[name=theme-color]').content=l?'#e7ecf3':'#080c13'};theme();$('theme').onclick=()=>{store.set('theme',store.get('theme','dark')==='light'?'dark':'light');theme()};
 // Sample scene: sun setting behind hills over water
 const demo=document.createElement('canvas');demo.width=1080;demo.height=1440;{const c=demo.getContext('2d'),G=(y0,y1,...q)=>{const g=c.createLinearGradient(0,y0,0,y1);q.forEach((x,i)=>g.addColorStop(i/(q.length-1),x));return g};
 c.fillStyle=G(0,860,'#4d7fb0','#9db4c4','#f0c9a0','#f6b27c');c.fillRect(0,0,1080,860);
